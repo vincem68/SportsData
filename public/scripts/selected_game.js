@@ -40,12 +40,12 @@ homePlayerStatsDiv.style.display = "none";
 
 //hide any stat divs if the game has not started yet
 if (league == "MLB" || league == "NFL"){ situationDiv.style.display = gameState == "in" ? 'flex' : 'none'; }
+
 buttonSection.style.display = gameState == "pre" ? 'none' : 'flex';
 linescoreDiv.style.display = gameState == "pre" ? 'none' : 'flex';
+
 if (league == "MLB") { atBatSection.style.display = overview.situation ? 'flex' : 'none'; }
-if (league == "NFL"){ 
-    footballSection.style.display = league == "NFL" && gameState == "in" ? 'flex' : 'none'; 
-}
+
 leaderSection.style.display = gameState == "in" ? 'none' : 'flex';
 
 document.getElementById('boxscore').style.display = league == "MLB" || awayTeamBoxscore.querySelectorAll('td').length == 0 ? 'none' : 'flex';
@@ -55,12 +55,15 @@ document.querySelectorAll('.leaderHeadline')[1].style.display = (homeTeamLeaders
 
 
 //put in football possession arrow if the game is active
-if (league == "NFL" && gameState == "in"){ //set arrow to correct side
-    footballPosArrow.src = (overview.situation.possession == overview.awayTeam.id) 
-        ? '/images/left_arrow.png' : '/images/right_arrow.png';
-    footballPosArrow.style.display = 'flex';
-} else {
-    footballPosArrow.style.display = 'none';
+if (league == "NFL"){ //set arrow to correct side
+
+    if (gameState == "in"){
+        footballPosArrow.src = (overview.situation.possession == overview.awayTeam.id) 
+            ? '/images/left_arrow.png' : '/images/right_arrow.png';
+        footballPosArrow.style.display = 'flex';
+    } else {
+        footballPosArrow.style.display = "none";
+    }
 }
 
 //hide any tables that have no players in it
@@ -309,27 +312,31 @@ async function updateGameStats(){
     }
     
     //if its a baseball game, update the strike and out count
-    if (league == "MLB" && (updateOverview.status.shortDetail.includes("Top") || updateOverview.status.shortDetail.includes("Bot"))){
-        bases.style.display = 'flex';
-        outs.style.display = 'flex';
-        count.textContent = updateOverview.situation.count;
-        bases.src = getBasesCombo(updateOverview.situation.onFirst, updateOverview.situation.onSecond, updateOverview.situation.onThird);
-        outs.src = updateOverview.situation.outs == 0 ? "/images/out_0.png" 
-            : updateOverview.situation.outs == 1 ? "/images/out_1.png" : "/images/out_2.png";
-    } else {
-        bases.style.display = 'none';
-        outs.style.display = 'none';
-    }
+    if (league == "MLB"){
 
-    //update the at bat pitcher/batter if available, show name and headshot
-    if (updateOverview.situation && updateOverview.situation.pitcher){
-        atBatSection.style.display = 'flex';
-        pitcherHeadshot.src = updateOverview.situation.pitcher.headshot;
-        pitcherName.textContent = updateOverview.situation.pitcher.name;
-        batterHeadshot.src = updateOverview.situation.batter.headshot;
-        batterName.textContent = updateOverview.situation.batter.name;
-    } else {
-        atBatSection.style.display = 'none';
+        if (updateOverview.status.shortDetail.includes("Top") || updateOverview.status.shortDetail.includes("Bot")){
+            bases.style.display = 'flex';
+            outs.style.display = 'flex';
+            count.textContent = updateOverview.situation.count;
+            bases.src = getBasesCombo(updateOverview.situation.onFirst, updateOverview.situation.onSecond, updateOverview.situation.onThird);
+            outs.src = updateOverview.situation.outs == 0 ? "/images/out_0.png" 
+                : updateOverview.situation.outs == 1 ? "/images/out_1.png" : "/images/out_2.png";
+        } else {
+            bases.style.display = 'none';
+            outs.style.display = 'none';
+        }
+
+        //update the at bat pitcher/batter if available, show name and headshot
+        if (updateOverview.situation && updateOverview.situation.pitcher){
+            atBatSection.style.display = 'flex';
+            pitcherHeadshot.src = updateOverview.situation.pitcher.headshot;
+            pitcherName.textContent = updateOverview.situation.pitcher.name;
+            batterHeadshot.src = updateOverview.situation.batter.headshot;
+            batterName.textContent = updateOverview.situation.batter.name;
+        } else {
+            atBatSection.style.display = 'none';
+        }
+
     }
 
     //update football marker if football game and the possession arrow image
