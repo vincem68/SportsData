@@ -22,8 +22,8 @@ export async function parseLeaderData(league: string, sport: string, season: str
                         rank: index + 1,
                         playerID: leader.athlete.$ref.substring(leader.athlete.$ref.lastIndexOf("/") + 1, 
                             leader.athlete.$ref.indexOf("?")),
-                        athleteEndpoint: leader.athlete.$ref,
-                        teamEndpoint: leader.team.$ref,
+                        athleteEndpoint: leader.athlete.$ref.slice(0, 4) + 's' + leader.athlete.$ref.slice(4),
+                        teamEndpoint: leader.team.$ref.slice(0, 4) + 's' + leader.team.$ref.slice(4),
                         value: Math.round(leader.value * 1000) / 1000
                     }))
                 }))
