@@ -1,77 +1,68 @@
 //------------------------------ LEAGUE SCHEDULE RESPONSE TRANSFORMATION ------------------------------//
 export interface GameOverviewResponse {
+
   id: string
   date: string
   name: string
   shortName: string
-  season: Season
-  competitions: Competition[]
-}
 
-interface Season {
-  year: number
-  type: number
-}
+  season: {
+    year: number
+    type: number
+  }
 
-interface Competition {
-  id: string
-  date: string
-  competitors: Competitor[]
-  status: Status
-  startDate: string
-  series: Series
-  situation?: Situation
-}
+  competitions: {
 
-interface Situation {
-    downDistanceText?: string
-    possession?: string
-    balls?: number
-    strikes?: number
-    outs?: number
-    onFirst?: boolean
-    onSecond?: boolean
-    onThird?: boolean
-}
-
-interface Series {
-    summary: string
-}
-
-interface Competitor {
     id: string
-    type: string
-    homeAway: string
-    team: Team
-    score: string
-    records: Record[]
-}
+    date: string
 
-interface Team {
-  id: string
-  name: string
-  abbreviation: string
-  displayName: string
-  logo: string
-}
+    competitors: {
+        id: string
+        type: string
+        homeAway: string
+        team: {
+            id: string
+            name: string
+            abbreviation: string
+            displayName: string
+            logo: string
+        }
+        score: string
+        records: {
+            summary: string
+        }[]
+    }[]
 
-interface Record {
-  summary: string
-}
+    status: {
+        displayClock: string
+        period: number
+        type: {
+            id: string
+            name: string
+            state: string
+            description: string
+            detail: string
+            shortDetail: string
+        }
+    }
 
-export interface Status {
-  displayClock: string
-  period: number
-  type: Type
-}
+    startDate: string
 
-interface Type {
-  id: string
-  name: string
-  state: string
-  description: string
-  detail: string
-  shortDetail: string
+    series: {
+        summary: string
+    }
+
+    situation?: {
+        downDistanceText?: string
+        possession?: string
+        balls?: number
+        strikes?: number
+        outs?: number
+        onFirst?: boolean
+        onSecond?: boolean
+        onThird?: boolean
+    }
+  }[]
 }
 
 
@@ -116,35 +107,31 @@ export interface GameOverview {
 
 //----------------------------- OVERALL SCHEDULE RESPONSE TRANSFORMATION -----------------------------//
 export interface LeagueScheduleResponse {
-    leagues: League[]
-    events: GameOverviewResponse[]
-    day?: Day
-    week?: Week
-}
 
-interface League {
-    calendarEndDate?: string
-    season: {
-        year: number
-        type: {
-            type: number
-            name: string
+    leagues: {
+        calendarEndDate?: string
+        season: {
+            year: number
+            type: {
+                type: number
+                name: string
+            }
         }
+    }[]
+
+    events: GameOverviewResponse[]
+
+    day?: {
+        date: string
     }
-}
 
-interface Day {
-    date: string
-}
-
-interface Week {
-    number: number
-    teamsOnBye: TeamOnBye[]
-}
-
-export interface TeamOnBye {
-    logo: string
-    abbreviation: string
+    week?: {
+        number: number
+        teamsOnBye: {
+            logo: string
+        abbreviation: string
+        }[]
+    }
 }
 
 /**
@@ -178,5 +165,9 @@ export interface LeagueSchedule {
     }
     day?: string //if not an NFL game, the date in mm/dd/yyyy format
     week?: number //if NFL game, week #
-    teamsOnBye?: TeamOnBye[] //if NFL, the teams on a bye week
+
+    teamsOnBye?: {
+        logo: string
+        abbreviation: string
+    }[] //if NFL, the teams on a bye week
 }

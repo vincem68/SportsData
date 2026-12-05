@@ -179,13 +179,13 @@
     <% }) %>
 
     <!--This section will display any teams on a bye week at the requested week-->
-    <% if (league == "NFL" && leagueSchedule.week.teamsOnBye !== undefined){ %>
+    <% if (league == "NFL" && leagueSchedule.teamsOnBye !== undefined){ %>
         <h3 id="byeWeekHeadline" class="importantHeadline">Teams on Bye Week</h3>
         <div id="byeWeekSection">
-            <% leagueSchedule.week.teamsOnBye.forEach(team => { %>
+            <% leagueSchedule.teamsOnBye.forEach(team => { %>
                 <div class="byeTeamsDiv">
                     <img class="teamLogo" src="<%= team.logo %>">
-                    <p><%= team.abbreviation %></p>
+                    <h3><%= team.abbreviation %></h3>
                 </div>
             <% }) %>
         </div>

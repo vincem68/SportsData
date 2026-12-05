@@ -40,6 +40,7 @@ export async function parseLeagueScheduleResponse(league: string, sport: string,
         seasonTypeName: data.leagues[0].season.type.name,
         totalGames: parsedGames.length,
         seasonEndDate: parseDate(data.leagues[0].calendarEndDate || ""),
+
         schedule: {
             activeGames: {
                 id: "activeGames",
@@ -57,6 +58,7 @@ export async function parseLeagueScheduleResponse(league: string, sport: string,
                 games: parsedGames.filter(game => game.status.state == "post")
             }
         },
+        
         day: data.day ? data.day.date : undefined,
         week: data.week ? data.week.number : undefined,
         teamsOnBye: data.week ? data.week.teamsOnBye : undefined
@@ -78,6 +80,7 @@ export async function parseGame(responseOrLeague: GameOverviewResponse | string,
     const competition = data.competitions[0];
     const awayCompetitor = competition.competitors[1];
     const homeCompetitor = competition.competitors[0];
+
     return {
         id: data.id,
         date: data.date,
