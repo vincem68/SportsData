@@ -37,7 +37,7 @@ export async function parseTransactionResponse(league: string, sport: string, te
             return {
                 date: cleanUpDate(parseDate(trans.date)),
                 desc: trans.description,
-                team : trans.team ? {
+                team: trans.team ? {
                     abbr: trans.team.abbreviation,
                     logo: trans.team.logos[0].href,
                     name: trans.team.displayName
