@@ -31,6 +31,7 @@ completedGames.querySelectorAll('.gameContainer').forEach(game => {
 });
 
 activeGames.querySelectorAll('.gameContainer').forEach(game => {
+    
     if (league != "MLB"){
         game.querySelector('.baseballInfoDiv').style.display = 'none';
     }

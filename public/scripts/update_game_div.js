@@ -37,12 +37,11 @@ export function setUpGameDiv(gameDiv, gameData, league){
         arrowImage.style.display = "flex";
         yardMarker.style.display = "flex";
         yardMarker.textContent = gameData.situation.downDistanceText;
-        //set the image arrow to face the correct team based on possession
-        if (gameData.situation.possession == gameData.awayTeam.id){
-            arrowImage.src = "/images/left_arrow.png";
-        } else {
-            arrowImage.src = "/images/right_arrow.png";
-        }
+
+        //set the correct arrow direction depending on which team has the ball
+        arrowImage.src = gameData.situation.possession == gameData.awayTeam.id 
+            ? "/images/left_arrow.png" : "/images/right_arrow.png";
+
     }
 
     //get score of game
@@ -74,6 +73,18 @@ export function updateGameDiv(gameDiv, gameData){
             gameData.situation.count + "    " + gameData.situation.outs + " outs" : "";
         basesImg.src = gameData.situation !== undefined ? 
             getBasesCombo(gameData.situation.onFirst, gameData.situation.onSecond, gameData.situation.onThird) : '/images/empty.PNG';
+    }
+
+    if (league == "NFL" && gameData.situation){
+
+        //get the yard marker as well as distance/down
+        yardMarker.textContent = isNaN(gameData.status.shortDetail.charAt(0)) ? "" :
+            gameData.situation.downDistanceText;
+        //set the correct arrow direction depending on which team has the ball
+
+        arrowImage.style.display = isNaN(gameData.status.shortDetail.charAt(0)) ? 'none' : 'flex';
+        arrowImage.src = gameData.situation.possession == gameData.awayTeam.id 
+            ? "/images/left_arrow.png" : "/images/right_arrow.png";
     }
 
     //if the game is now finished, hide the needed elements and finalize data
