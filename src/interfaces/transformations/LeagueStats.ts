@@ -12,6 +12,8 @@ export async function parseLeageStatsResponse(teams: string[], league: string, s
     let teamData: LeagueStatsResponse[] = await Promise.all(teams.map(async team => {
 
         const endpoint = (year && type) ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams/${team}/statistics?season=${year}&seasontype=${type}` 
+            //added this because if in offseason (type 4) then playoff stats will be mixed in with regular season stats of non playoff teams
+            : (defaultData.seasonType == 4) ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams/${team}/statistics?seasontype=2`
             : `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams/${team}/statistics`;
 
 
