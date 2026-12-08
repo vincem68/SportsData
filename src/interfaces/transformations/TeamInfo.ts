@@ -20,7 +20,7 @@ export async function parseTeamInfoResponse(league: string, sport: string, team:
     return {
 
         displayName: data.team.displayName,
-        recordSummary: data.team.record.items !== undefined ? data.team.record.items[0].summary : '',
+        recordSummary: data.team.record && data.team.record.items ? data.team.record.items[0].summary : '',
         logoUrl: data.team.logos[0].href,
         nextGame: data.team.nextEvent.length > 0 ? await parseGame(league, sport, data.team.nextEvent[0].id) : undefined
 
