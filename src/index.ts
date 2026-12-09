@@ -49,7 +49,7 @@ export const nbaTeams = [
     'ATL', 'BKN', 'BOS', 'CHA', 'CHI', 'CLE', 'DAL', 'DEN', 
     'DET', 'GSW', 'HOU', 'IND', 'LAC', 'LAL', 'MEM', 'MIA',
     'MIL', 'MIN', 'NO', 'NY', 'OKC', 'ORL', 'PHI', 'PHX', 
-    'POR', 'SAC', 'SAS', 'TOR', 'UTAH', 'WAS'
+    'POR', 'SAC', 'SA', 'TOR', 'UTAH', 'WSH'
 ];
 
 export const mlbTeams = [

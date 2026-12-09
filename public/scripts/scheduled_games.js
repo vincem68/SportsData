@@ -12,7 +12,6 @@ const upcomingGames = document.getElementById('upcomingGames');
 const activeGames = document.getElementById('activeGames');
 const completedGames = document.getElementById('completedGames');
 const headlines = document.querySelectorAll('.importantHeadline');
-const upcoming = document.getElementById('upcomingHeadline');
 
 
 //hide game active sections within the games yet to start
