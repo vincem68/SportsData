@@ -11,6 +11,7 @@ export async function parseLeageStatsResponse(teams: string[], league: string, s
     //go through each team to get the needed data
     let teamData: LeagueStatsResponse[] = await Promise.all(teams.map(async team => {
 
+        //choose correct endpoint based on parameters
         const endpoint = (year && type) ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams/${team}/statistics?season=${year}&seasontype=${type}` 
             //added this because if in offseason (type 4) then playoff stats will be mixed in with regular season stats of non playoff teams
             : (defaultData.seasonType == 4) ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams/${team}/statistics?seasontype=2`
@@ -26,7 +27,11 @@ export async function parseLeageStatsResponse(teams: string[], league: string, s
         return teamStatsResponse;
     }));
 
-    const categories = teamData.filter(team => team.code === undefined).length == 0 ? undefined : parseTeamData(teamData, defaultData, type);
+    //filter out the teams that may not exist in specific year, will have a single field as code: 404
+    const filteredTeamData = teamData.filter(team => !team.code);
+
+    //see if all teams have no data available based on requested parameters 
+    const categories = filteredTeamData.length == 0 ? undefined : parseTeamData(filteredTeamData, defaultData, type);
     
     const finalSeasonType = type ? Number(type) : defaultData.seasonType;
 
