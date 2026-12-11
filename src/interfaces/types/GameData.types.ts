@@ -189,7 +189,7 @@ export interface GameSpecificOverview {
 
     seriesSummary?: string
 
-    linescore: {
+    linescore?: {
 
       intervalLength: number
       intervals: string[] // the numebred labels of intervals, such as 1, 2, 3, ... OT, SO, etc

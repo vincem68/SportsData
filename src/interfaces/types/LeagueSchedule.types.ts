@@ -163,7 +163,9 @@ export interface LeagueSchedule {
             games: GameOverview[]
         }
     }
+
     day?: string //if not an NFL game, the date in mm/dd/yyyy format
+    formattedDay?: string
     week?: number //if NFL game, week #
 
     teamsOnBye?: {

@@ -2,7 +2,7 @@ import type { GameOverview, GameOverviewResponse } from "../types/LeagueSchedule
 import type { LeagueScheduleResponse, LeagueSchedule } from "../types/LeagueSchedule.types"
 
 //a simple interface that can represent the type of parameter we get for the parser below, really for football games
-interface Queries {
+interface FootballQueries {
     season: string
     week: string
     type: string
@@ -15,13 +15,13 @@ interface Queries {
  * allGames which is an array that holds 3 objects, each containing all the games but in specific states, and
  * the respone's date or week
  */
-export async function parseLeagueScheduleResponse(league: string, sport: string, queries?: string | Queries): Promise<LeagueSchedule> {
+export async function parseLeagueScheduleResponse(league: string, sport: string, queries?: string | FootballQueries): Promise<LeagueSchedule> {
 
     const endpoint = 
         //if queries exists and type string, its just a date string. Use this when user goes to previous date
         (queries && typeof queries == "string") ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league.toLowerCase()}/scoreboard?dates=${queries.replace(/-/g, "")}`
         //if an object of strings, its for previous football games
-        : queries ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league.toLowerCase()}/scoreboard?dates=${(queries as Queries).season}&week=${(queries as Queries).week}&seasontype=${(queries as Queries).type}`
+        : queries ? `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league.toLowerCase()}/scoreboard?dates=${(queries as FootballQueries).season}&week=${(queries as FootballQueries).week}&seasontype=${(queries as FootballQueries).type}`
         //the default endpoint
         : `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league.toLowerCase()}/scoreboard`;
 
@@ -60,6 +60,8 @@ export async function parseLeagueScheduleResponse(league: string, sport: string,
         },
         
         day: data.day ? data.day.date : undefined,
+        formattedDay: queries && typeof queries === "string" 
+            ? queries.slice(5, 7) + '/' + queries.slice(8, 10) + '/' + queries.slice(0, 4) : undefined, 
         week: data.week ? data.week.number : undefined,
         teamsOnBye: data.week ? data.week.teamsOnBye : undefined
     }

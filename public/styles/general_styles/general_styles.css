@@ -9,6 +9,7 @@ body {
     border-top-width: 5px; border-bottom-width: 5px;
     text-align: center;
     z-index: 0;
+    width: 100%;
 }
 
 .topSection {

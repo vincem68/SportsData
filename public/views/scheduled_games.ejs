@@ -81,7 +81,7 @@
         <h1 id="noGamesWarning">No Games Scheduled</h1>
 
     <% } else { %>
-        <h2 id="dateHeader">
+        <h1 id="dateHeader">
             <% if (league == "NFL") { %>
                 <% if (leagueSchedule.seasonType == 3){ %>
                     <%= postseasonGames.find(round => round.key == leagueSchedule.week).value %>
@@ -89,9 +89,9 @@
                     <%= "Week " + leagueSchedule.week %>
                 <% } %>
             <% } else { %>
-                <%= leagueSchedule.seasonTypeName %>
+                <%= leagueSchedule.seasonTypeName %> Requested Day: <%= leagueSchedule.formattedDay %>
             <% } %>
-        </h2>
+        </h1>
     <% } %>
 
 

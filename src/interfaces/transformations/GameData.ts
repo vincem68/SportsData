@@ -92,7 +92,7 @@ export async function parseOverview(league: string, sport: string, gameID: strin
         seriesSummary: competition.series?.summary || '',
 
         //the amount of points each team scores in an interval. Intervals are quarters, innings, or periods
-        linescore : {
+        linescore: {
             intervalLength: competition.format.regulation.periods,
             
             intervals: getIntervalLabels(
@@ -115,12 +115,13 @@ export async function parseOverview(league: string, sport: string, gameID: strin
                     competition.format.regulation.periods
                 ) : league == "MLB" ? ['','','','','','','','',''] : league == "NHL" ? ['','',''] : ['','','',''],
 
-            awayRuns: league == "MLB" ? competition.competitors[1].statistics[1].displayValue : undefined,
-            awayHits: league == "MLB" ? competition.competitors[1].hits : undefined,
-            awayErrors: league == "MLB" ? competition.competitors[1].errors : undefined,
-            homeRuns: league == "MLB" ? competition.competitors[0].statistics[1].displayValue : undefined,
-            homeHits: league == "MLB" ? competition.competitors[0].hits : undefined,
-            homeErrors: league == "MLB" ? competition.competitors[0].errors : undefined
+            awayRuns: league == "MLB" && competition.competitors[1].statistics.length > 0 ? competition.competitors[1].statistics[1].displayValue : undefined,
+            awayHits: league == "MLB" && competition.competitors[1].hits ? competition.competitors[1].hits : undefined,
+            awayErrors: league == "MLB" && competition.competitors[1].errors ? competition.competitors[1].errors : undefined,
+            homeRuns: league == "MLB" && competition.competitors[0].statistics.length > 0 ? competition.competitors[0].statistics[1].displayValue : undefined,
+            homeHits: league == "MLB" && competition.competitors[0].hits ? competition.competitors[0].hits : undefined,
+            homeErrors: league == "MLB" && competition.competitors[0].errors ? competition.competitors[0].errors : undefined
+            
         }
     };
 }
